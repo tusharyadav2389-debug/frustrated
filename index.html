@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Reel insights Mockup</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --text: #ffffff;
+            --gray: #a8a8a8;
+            --border: #262626;
+            --pink: #e1306c;
+            --purple: #a133f1;
+            --blue: #0095f6;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body { background: var(--bg); color: var(--text); font-family: var(--font); margin: 0; padding-bottom: 50px; }
+        .container { width: 100%; max-width: 414px; margin: 0 auto; overflow-x: hidden; }
+
+        /* --- HEADER --- */
+        .header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 0.5px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 100; }
+        .header h1 { font-size: 16px; font-weight: 700; flex: 1; text-align: center; margin-right: 24px; }
+        .icon { width: 24px; height: 24px; fill: white; cursor: pointer; }
+
+        /* --- HERO ENTRY --- */
+        .hero { padding: 20px 16px; text-align: center; }
+        .p-box { width: fit-content; margin: 0 auto; position: relative; }
+        .main-thumb { width: 110px; height: 195px; border-radius: 12px; object-fit: cover; background: #1a1a1a; border: 1px solid var(--border); cursor: pointer; display: block; }
+        .upload-p { font-size: 36px; color: var(--gray); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: none; }
+        .main-thumb:empty + .upload-p { display: block; }
+        
+        .caption { font-size: 14px; font-weight: 600; margin-top: 15px; outline: none; line-height: 1.4; }
+        .date-meta { color: var(--gray); font-size: 12px; margin-top: 4px; outline: none; }
+
+        /* --- ACTION BAR --- */
+        .action-bar { display: flex; justify-content: space-between; padding: 20px 24px; border-bottom: 0.5px solid var(--border); }
+        .bar-item { text-align: center; flex: 1; }
+        .bar-item svg { width: 22px; height: 22px; fill: white; margin-bottom: 6px; }
+        .bar-item span { display: block; font-size: 14px; }
+
+        /* --- SECTIONS --- */
+        .section { padding: 20px 16px; border-top: 8px solid #121212; }
+        .section-header { display: flex; align-items: center; margin-bottom: 20px; }
+        .mini-thumb { width: 34px; height: 34px; border-radius: 4px; object-fit: cover; margin-right: 12px; background: #1a1a1a; }
+        .section-title { font-size: 17px; font-weight: 700; flex: 1; }
+        .info-i { color: var(--gray); border: 1px solid var(--gray); border-radius: 50%; width: 14px; height: 14px; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        /* --- PRO GRAPH (Quantity) --- */
+        .chart-wrapper { display: flex; gap: 8px; margin-top: 10px; }
+        .y-labels { display: flex; flex-direction: column; justify-content: space-between; color: var(--gray); font-size: 11px; height: 90px; text-align: right; margin-bottom: 20px;}
+        .chart-svg { width: 100%; height: 90px; flex: 1; }
+        .chart-line { stroke: var(--pink); stroke-width: 1.2; fill: none; }
+        .axis-l { display: flex; justify-content: space-between; color: var(--gray); font-size: 11px; margin-top: 5px; }
+
+        /* --- STAT LISTS --- */
+        .list-stat { display: flex; justify-content: space-between; padding: 12px 0; font-size: 14px; border-bottom: 0.5px solid var(--border); }
+        .list-stat:last-child { border-bottom: none; }
+        .val { font-weight: 400; outline: none; }
+        .divider { height: 1px; background: var(--border); margin: 15px 0; }
+        .label-s { color: var(--gray); font-size: 14px; }
+        .label-v { font-size: 14px; color: #ffffff; }
+        .subtitle { font-size: 15px; font-weight: 600; margin-bottom: 12px; display: block; margin-top: 15px; }
+
+        /* --- RING CHARTS --- */
+        .ring-box { position: relative; width: 180px; height: 180px; margin: 20px auto; }
+        .ring-svg { transform: rotate(-90deg); }
+        .ring-bg { fill: none; stroke: var(--purple); stroke-width: 6; }
+        .ring-seg { fill: none; stroke: var(--pink); stroke-width: 6; stroke-dasharray: 0 100; transition: stroke-dasharray 1s ease; }
+        .ring-inner { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+        .ring-num { font-size: 28px; font-weight: 700; }
+        .ring-lab { font-size: 11px; color: var(--gray); text-transform: capitalize; }
+        
+        /* --- PILLS & BARS --- */
+        .pills { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
+        .pill { background: #262626; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; border: 1px solid transparent; }
+        .pill.active { background: #363636; border-color: #555; }
+        .pill::-webkit-scrollbar { display: none; }
+
+        .bar-gr { margin-bottom: 18px; }
+        .bar-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+        .bar-o { background: #262626; height: 4px; border-radius: 2px; }
+        .bar-i { height: 100%; background: linear-gradient(90deg, var(--pink), var(--purple)); border-radius: 2px; transition: width 0.5s ease; }
+
+        /* --- FOOTER SECTIONS --- */
+        .blue-link { color: var(--blue); font-size: 14px; font-weight: 600; cursor: pointer; }
+        .only-u { color: var(--gray); font-size: 12px; margin-top: 15px; text-align: left; }
+        .ad-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; cursor: pointer; }
+        .boost-box { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+        .a-right { width: 16px; height: 16px; fill: var(--gray); }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="all-insights">
+    <div class="header">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 11H6.83l3.58-3.59L9 6l-6 6 6 6 1.41-1.41L6.83 13H21v-2z"/></svg>
+        <h1>Reel insights</h1>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    </div>
+
+    <div class="hero">
+        <div class="p-box">
+            <img id="p-main" class="main-thumb" src="" alt="">
+            <span class="upload-p">+</span>
+            <input type="file" id="f-in" style="display:none" accept="image/*">
+        </div>
+        <div class="caption" contenteditable="true">Comment CUTE to receive automatic links 🔗</div>
+        <div class="date-meta" contenteditable="true">27 September 2025 • Duration 0:54</div>
+    </div>
+
+    <div class="section">
+        <div class="section-header"><span class="section-title">Overview <span class="info-i">i</span></span></div>
+        <div class="list-stat"><span>Views</span><span class="val" contenteditable="true">580,366</span></div>
+        <div class="list-stat"><span>Watch time</span><span class="val" contenteditable="true">99d 14h 55m 49s</span></div>
+        <div class="list-stat"><span>Interactions</span><span class="val" contenteditable="true">29,176</span></div>
+        <div class="list-stat"><span>Profile activity</span><span class="val" contenteditable="true">2,579</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <img id="p-mini" class="mini-thumb" src="" alt="">
+            <span class="section-title">When people liked your reel</span>
+            <span class="info-i">i</span>
+        </div>
+
+        <div class="chart-wrapper">
+            <div class="y-labels"><span>20%</span><span>10%</span><span>0</span></div>
+            <div style="flex: 1;">
+                <svg class="chart-svg" viewBox="0 0 100 40" preserveAspectRatio="none">
+                    <path class="chart-line" d="M0,40 C10,38 15,15 20,18 C30,25 35,5 45,28 C55,40 65,12 75,22 C85,32 95,10 100,28" />
+                </svg>
+                <div class="axis-l"><span>0:00</span><span>0:53</span></div>
+            </div>
+        </div>
+
+        <div style="margin-top:15px">
+            <div class="list-stat"><span>Likes</span><span class="val" contenteditable="true">13,880</span></div>
+            <div class="list-stat"><span>Shares</span><span class="val" contenteditable="true">7,139</span></div>
+            <div class="list-stat"><span>Saves</span><span class="val" contenteditable="true">4,548</span></div>
+            <div class="list-stat"><span>Comments</span><span class="val" contenteditable="true">3,177</span></div>
+            <div class="list-stat"><span>Reposts</span><span class="val" contenteditable="true">432</span></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header"><span class="section-title">Views <span class="info-i">i</span></span></div>
+        <div class="ring-box">
+            <svg class="ring-svg" viewBox="0 0 36 36" width="180" height="180"><circle class="ring-bg" cx="18" cy="18" r="15.9"/><circle class="ring-seg" cx="18" cy="18" r="15.9" style="stroke-dasharray: 0.1 100;"/></svg>
+            <div class="ring-inner"><div class="ring-num">580,366</div><div class="ring-lab">views</div></div>
+        </div>
+        <div class="list-stat"><span class="label-s">• Followers</span><span class="label-v val" contenteditable="true">0.1%</span></div>
+        <div class="list-stat"><span class="label-s">• Non-followers</span><span class="label-v val" contenteditable="true">99.9%</span></div>
+        <div class="divider"></div>
+        <span class="subtitle">Top sources of views</span>
+        <div id="v-sources"></div>
+        <div class="list-stat" style="margin-top:10px"><span>Accounts reached</span><span class="val" contenteditable="true">297,351</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header"><span class="section-title">Retention <span class="info-i">i</span></span></div>
+        <span class="subtitle">Skip rate</span>
+        <div class="list-stat"><span>This reel's skip rate</span><span class="val" contenteditable="true">44.5%</span></div>
+        <div class="list-stat"><span>Your typical skip rate</span><span class="val" contenteditable="true">34.5%</span></div>
+        <div class="divider"></div>
+        <div class="list-stat"><span>Watch time</span><span class="val" contenteditable="true">99d 14h 55m 49s</span></div>
+        <div class="list-stat"><span>Average watch time</span><span class="val" contenteditable="true">25 sec</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header"><span class="section-title">Interactions <span class="info-i">i</span></span></div>
+        <div class="ring-box">
+            <svg class="ring-svg" viewBox="0 0 36 36" width="180" height="180"><circle class="ring-bg" cx="18" cy="18" r="15.9"/><circle class="ring-seg" cx="18" cy="18" r="15.9" style="stroke-dasharray: 5.6 100;"/></svg>
+            <div class="ring-inner"><div class="ring-num">29,176</div><div class="ring-lab">interactions</div></div>
+        </div>
+        <div class="list-stat"><span class="label-s">• Followers</span><span class="label-v val" contenteditable="true">5.6%</span></div>
+        <div class="list-stat"><span class="label-s">• Non-followers</span><span class="label-v val" contenteditable="true">94.4%</span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header"><span class="section-title">Audience <span class="info-i">i</span></span></div>
+        <div class="pills">
+            <div class="pill active" onclick="switchTab('gender')">Gender</div>
+            <div class="pill" onclick="switchTab('country')">Country</div>
+            <div class="pill" onclick="switchTab('age')">Age</div>
+        </div>
+        <div id="audience-list"></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header"><span class="section-title">Monetisation <span class="info-i">i</span></span></div>
+        <div class="list-stat"><span style="color:var(--pink)">• Not monetising</span><span class="blue-link">Add Details</span></div>
+    </div>
+
+    <div class="section" style="border-bottom:none">
+        <div class="section-header"><span class="section-title">Ad</span></div>
+        <div class="ad-item">
+            <div class="boost-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                <span>Boost this Reel</span>
+            </div>
+            <svg class="a-right" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+        </div>
+        <div class="only-u">Only you can see this section.</div>
+    </div>
+</div>
+
+<script>
+    // --- Data Configuration (config) ---
+    const config = {
+        views sources: [ {n:"Explore", p:76.9}, {n:"Reels tab", p:19.5}, {n:"Search", p:1.1}, {n:"Feed", p:0.8}, {n:"Profile", p:0.6} ],
+        audience: {
+            gender: [ {n:"Women", p:90.3}, {n:"Men", p:9.7} ],
+            country: [ {n:"India", p:95.1}, {n:"Pakistan", p:2.0}, {n:"Bangladesh", p:0.2}, {n:"Nepal", p:0.2}, {n:"Iran", p:0.2} ],
+            age: [ {n:"18-24", p:24.7}, {n:"25-34", p:24.1}, {n:"35-44", p:27.3}, {n:"13-17", p:14.8} ] // Standard brackets as example
+        }
+    };
+
+    // --- Tab Switching Logic ---
+    function switchTab(type) {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        event.target.classList.add('active');
+        document.getElementById('audience-list').innerHTML = config.audience[type].map(i => `
+            <div class="bar-gr">
+                <div class="bar-label"><span>${i.n}</span><span>${i.p}%</span></div>
+                <div class="bar-o"><div class="bar-i" style="width:${i.p}%"></div></div>
+            </div>`).join('');
+    }
+
+    // --- Image Upload Logic (updates both thumbnails) ---
+    document.getElementById('f-in').onchange = (e) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            document.getElementById('p-main').src = ev.target.result;
+            document.getElementById('p-mini').src = ev.target.result;
+            document.querySelector('.hero label').style.border = 'none'; // Clean up
+        };
+        reader.readAsDataURL(e.target.files[0]);
+    };
+    // Make the upload area clickable
+    document.querySelector('.hero .p-box').onclick = () => document.getElementById('f-in').click();
+
+    // --- Initial Render ---
+    function init() {
+        // Render Views Sources
+        document.getElementById('v-sources').innerHTML = config.viewsSources.map(s => `
+            <div class="bar-gr">
+                <div class="bar-label"><span>${s.n}</span><span>${s.p}%</span></div>
+                <div class="bar-o"><div class="bar-i" style="width:${s.p}%"></div></div>
+            </div>`).join('');
+        // Render initial audience data
+        switchTab('gender');
+    }
+    init();
+</script>
+
+</body>
+</html>
